@@ -42,7 +42,14 @@ jobs:
           rm -f _site/assets/config.local.js.example
           python3 <<'PY'
           import json, os, pathlib, re
-          key = os.environ["GOOGLE_MAPS_API_KEY"]
+          key = os.environ["GOOGLE_MAPS_API_KEY"].strip().strip('"').strip("'")
+          # Tolerate pasting "GOOGLE_MAPS_API_KEY = AIza..." into the secret value
+          key = re.sub(r"^(?:GOOGLE_MAPS_API_KEY|googleMapsApiKey)\s*=\s*", "", key).strip()
+          if not key.startswith("AIza"):
+              raise SystemExit(
+                  "GOOGLE_MAPS_API_KEY secret looks invalid. "
+                  "Value must be ONLY the key (starts with AIza), not 'NAME = key'."
+              )
           path = pathlib.Path("_site/assets/config.js")
           text = path.read_text(encoding="utf-8")
           updated, n = re.subn(
