@@ -1,0 +1,42 @@
+{
+  "JFK": {
+    "hasCustoms": true,
+    "gateToHallMinutes": 12,
+    "customsByHour": {
+      "default": { "low": 20, "high": 45 },
+      "_comment": "PLACEHOLDER — replace with real awt.cbp.gov export bucketed by hour-of-day/day-of-week before shipping. Not verified CBP data."
+    },
+    "baggage": {
+      "checkedBag": { "low": 20, "high": 40 },
+      "carryOnOnly": { "low": 0, "high": 0 }
+    }
+  },
+  "EWR": {
+    "hasCustoms": true,
+    "gateToHallMinutes": 10,
+    "customsByHour": {
+      "default": { "low": 20, "high": 45 },
+      "_comment": "PLACEHOLDER — replace with real awt.cbp.gov export. Not verified CBP data."
+    },
+    "baggage": {
+      "checkedBag": { "low": 20, "high": 40 },
+      "carryOnOnly": { "low": 0, "high": 0 }
+    }
+  },
+  "LGA": {
+    "hasCustoms": false,
+    "gateToHallMinutes": 8,
+    "baggage": {
+      "checkedBag": { "low": 15, "high": 25 },
+      "carryOnOnly": { "low": 0, "high": 0 }
+    }
+  },
+  "deplaningMinutes": 10,
+  "_deplaningComment": "PLACEHOLDER — flat offset for V1. Aircraft-type split dropped because AviationStack free tier returned null aircraft.iata/icao in real tests; restore a split later via OpenSky icao24 lookup if needed.",
+  "buffer": 5,
+  "airportCoords": {
+    "JFK": { "lat": 40.6413, "lng": -73.7781 },
+    "EWR": { "lat": 40.6895, "lng": -74.1745 },
+    "LGA": { "lat": 40.7769, "lng": -73.874 }
+  }
+}

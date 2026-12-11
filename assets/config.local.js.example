@@ -1,0 +1,9 @@
+/**
+ * Local-only overrides (gitignored). Copy from config.local.js.example:
+ *   cp assets/config.local.js.example assets/config.local.js
+ *
+ * Paste your referrer-restricted Maps key below. Never commit this file.
+ */
+window.APP_CONFIG = Object.assign(window.APP_CONFIG || {}, {
+  googleMapsApiKey: "PASTE_LOCAL_MAPS_KEY_HERE",
+});

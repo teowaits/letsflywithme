@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Leave-by and curb-time windows for picking someone up at JFK, EWR, or LGA."
+    />
+    <title>LetsFlyWithMe — Arrival pickup timing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="brand">
+        <p class="brand__mark">LetsFlyWithMe</p>
+        <h1 class="brand__line">When to leave for the curb</h1>
+        <p class="brand__sub">
+          Flight in, leave-by and curb window out — JFK, EWR, and domestic LGA.
+        </p>
+      </header>
+
+      <form class="form" id="estimate-form" novalidate>
+        <label class="field">
+          <span class="field__label">Flight number</span>
+          <input
+            type="text"
+            id="flight-number"
+            name="flight"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="e.g. AZ610"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Arrival airport</span>
+          <select id="arrival-airport" name="airport" required>
+            <option value="" disabled selected>Select airport</option>
+            <option value="JFK">JFK — John F. Kennedy</option>
+            <option value="EWR">EWR — Newark Liberty</option>
+            <option value="LGA">LGA — LaGuardia (domestic)</option>
+          </select>
+        </label>
+
+        <div class="field address-field">
+          <label class="field__label" for="pickup-address">Pickup address</label>
+          <div class="address-wrap">
+            <input
+              type="text"
+              id="pickup-address"
+              name="address"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Where you're leaving from"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="address-suggestions"
+              aria-expanded="false"
+              required
+            />
+            <ul
+              id="address-suggestions"
+              class="address-suggestions"
+              role="listbox"
+              hidden
+            ></ul>
+          </div>
+          <p class="field__hint" id="address-hint" hidden>
+            Maps autocomplete unavailable — type a full address; Directions will geocode it.
+          </p>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="carry-on-only" name="carryOnOnly" />
+          <span class="toggle__ui" aria-hidden="true"></span>
+          <span class="toggle__label">Carry-on only (skip baggage claim)</span>
+        </label>
+
+        <button type="submit" class="cta" id="submit-btn">
+          Get leave-by time
+        </button>
+      </form>
+
+      <p class="status" id="status" role="status" hidden></p>
+
+      <section class="result" id="result" hidden aria-live="polite">
+        <div class="result__block">
+          <p class="result__kicker">Leave by</p>
+          <p class="result__value" id="leave-by">—</p>
+        </div>
+        <div class="result__block">
+          <p class="result__kicker">Lands at</p>
+          <p class="result__value result__value--secondary" id="lands-at">—</p>
+        </div>
+        <div class="result__block">
+          <p class="result__kicker">At the curb</p>
+          <p class="result__value" id="curb-window">—</p>
+        </div>
+
+        <details class="breakdown" id="breakdown">
+          <summary>How we estimated this</summary>
+          <ul class="breakdown__list" id="breakdown-list"></ul>
+          <p class="breakdown__note" id="breakdown-note"></p>
+        </details>
+      </section>
+
+      <footer class="foot">
+        <p>
+          Customs and baggage times are typical ranges, not live waits. Drive
+          time uses live traffic when Maps is configured.
+        </p>
+      </footer>
+    </main>
+
+    <script src="assets/config.js"></script>
+    <!-- Optional local overrides (gitignored). 404 is fine on Pages. -->
+    <script src="assets/config.local.js"></script>
+    <script src="assets/app.js" type="module"></script>
+  </body>
+</html>

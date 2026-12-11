@@ -1,0 +1,22 @@
+# Secrets — never commit real keys
+.env
+.env.local
+.env.*.local
+.dev.vars
+.wrangler/
+assets/config.local.js
+_site/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.log
+
+# Node (if wrangler or tooling is installed locally)
+node_modules/
+dist/
+.cache/
+scripts/

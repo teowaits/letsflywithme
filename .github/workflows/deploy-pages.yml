@@ -1,0 +1,77 @@
+# Deploy static site to GitHub Pages with Maps key injected from Secrets.
+# Required repo secret: GOOGLE_MAPS_API_KEY
+# (AviationStack key stays on Cloudflare — never used here.)
+
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Pages artifact (no secrets in git)
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GOOGLE_MAPS_API_KEY}" ]; then
+            echo "Missing repo secret GOOGLE_MAPS_API_KEY" >&2
+            exit 1
+          fi
+          mkdir -p _site
+          cp index.html _site/
+          cp -R assets _site/
+          # Do not ship local overrides or examples that invite pasting real keys
+          rm -f _site/assets/config.local.js
+          rm -f _site/assets/config.local.js.example
+          python3 <<'PY'
+          import json, os, pathlib, re
+          key = os.environ["GOOGLE_MAPS_API_KEY"]
+          path = pathlib.Path("_site/assets/config.js")
+          text = path.read_text(encoding="utf-8")
+          updated, n = re.subn(
+              r'googleMapsApiKey:\s*""',
+              "googleMapsApiKey: " + json.dumps(key),
+              text,
+              count=1,
+          )
+          if n != 1:
+              raise SystemExit("Failed to inject googleMapsApiKey into config.js")
+          path.write_text(updated, encoding="utf-8")
+          print("Injected Maps key into Pages artifact only (not stored in git).")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
