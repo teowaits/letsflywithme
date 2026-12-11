@@ -1,15 +1,16 @@
 /**
- * Runtime config for the static GitHub Pages frontend.
+ * Runtime config for the local static frontend.
  * Never put flight-API keys or real Maps keys in this committed file.
  *
- * Local: copy assets/config.local.js.example → assets/config.local.js (gitignored).
- * Pages: GitHub Actions injects GOOGLE_MAPS_API_KEY from repo Secrets at deploy time.
+ * Local: copy assets/config.local.js.example → assets/config.local.js (gitignored)
+ * and set googleMapsApiKey there.
  */
 window.APP_CONFIG = {
-  // Cloudflare Worker URL (no trailing slash) — public, no secret
+  // Optional Cloudflare Worker URL (no trailing slash). Public endpoint — protect
+  // AviationStack spend by keeping CORS localhost-only and/or taking the Worker down.
   flightProxyBaseUrl: "https://letsflywithme-flight-proxy.teowaits.workers.dev",
 
-  // Left empty in git. Set via config.local.js (local) or Actions secret (Pages).
+  // Left empty in git. Set via gitignored assets/config.local.js.
   googleMapsApiKey: "",
 
   useFakeFlight: false,

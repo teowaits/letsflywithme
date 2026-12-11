@@ -19,4 +19,7 @@ Thumbs.db
 node_modules/
 dist/
 .cache/
-scripts/
+
+# Local debug artifacts
+scripts/e2e-fail.png
+scripts/*.png

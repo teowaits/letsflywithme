@@ -5,7 +5,7 @@ compatibility_date = "2025-09-01"
 # Secrets (do not put real values here — use `wrangler secret put`):
 #   AVIATIONSTACK_ACCESS_KEY
 #
-# CORS allow-list lives in worker.js (Pages + localhost/127.0.0.1).
+# CORS allow-list lives in worker.js (localhost / 127.0.0.1 only).
 # No ALLOWED_ORIGIN secret required.
 #
 # Optional vars can go under [vars] if non-secret:

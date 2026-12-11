@@ -2,13 +2,14 @@
  * Flight-status proxy for LetsFlyWithMe.
  *
  * Holds the AviationStack key server-side and returns a slim payload for the
- * static GitHub Pages frontend. Swap providers by changing getFlightStatus().
+ * local static frontend. Swap providers by changing getFlightStatus().
  *
  * Secrets (wrangler secret put):
  *   AVIATIONSTACK_ACCESS_KEY
  *
- * CORS allows GitHub Pages + local static servers by reflecting the matched
- * Origin (never '*') — same tightness as the Maps key referrer list.
+ * CORS: localhost / 127.0.0.1 only (no public Pages origin). Reflect the
+ * matched Origin — never '*'. Note: CORS does not stop non-browser clients
+ * (curl) from hitting this URL.
  *
  * Free-tier AviationStack is HTTP-only for the Worker's outbound call.
  */
@@ -25,7 +26,6 @@ const AIRPORT_TIMEZONES = {
 };
 
 const ALLOWED_ORIGINS = [
-  "https://teowaits.github.io",
   /^http:\/\/localhost(:\d+)?$/,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
 ];
